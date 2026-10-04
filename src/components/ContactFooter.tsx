@@ -93,7 +93,7 @@ export const ContactFooter: React.FC = () => {
         <div className="w-full overflow-hidden mb-16 md:mb-24 py-4 select-none opacity-40 hover:opacity-70 transition-opacity">
           <div
             ref={marqueeRef}
-            className="whitespace-nowrap flex font-display italic text-5xl md:text-7xl lg:text-8xl tracking-widest text-text-primary/70"
+            className="whitespace-nowrap flex font-display italic text-4xl sm:text-5xl md:text-7xl lg:text-8xl tracking-widest text-text-primary/70"
           >
             <span>{marqueeText}</span>
             <span>{marqueeText}</span>
@@ -105,7 +105,7 @@ export const ContactFooter: React.FC = () => {
           <p className="text-xs text-muted uppercase tracking-[0.3em] mb-4 font-medium">
             {contact.eyebrow}
           </p>
-          <h2 className="text-4xl md:text-6xl font-display italic text-text-primary mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-display italic text-text-primary mb-6">
             {contact.heading}
           </h2>
           <p className="text-sm md:text-base text-muted mb-10 max-w-lg mx-auto leading-relaxed">
@@ -135,7 +135,7 @@ export const ContactFooter: React.FC = () => {
         </div>
 
         {/* Footer Bar */}
-        <div className="w-full pt-8 border-t border-stroke/60 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-muted">
+        <div className="w-full pt-8 border-t border-stroke/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted text-center sm:text-left">
           {/* Status: Open to internships with green pulsing dot */}
           <div className="flex items-center gap-2.5">
             <span className="relative flex h-2.5 w-2.5" aria-hidden="true">

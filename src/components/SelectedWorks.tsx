@@ -76,7 +76,7 @@ export const SelectedWorks: React.FC = () => {
                 delay: shouldReduceMotion ? 0 : idx * 0.1,
                 ease: [0.25, 0.1, 0.25, 1],
               }}
-              className={`group relative bg-surface border border-stroke rounded-3xl overflow-hidden min-h-[360px] md:min-h-[420px] flex flex-col justify-end p-6 md:p-8 ${project.cols} cursor-pointer hover:border-white/20 transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
+              className={`group relative bg-surface border border-stroke rounded-3xl overflow-hidden min-h-[260px] sm:min-h-[360px] md:min-h-[420px] flex flex-col justify-end p-6 md:p-8 ${project.cols} cursor-pointer hover:border-white/20 transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
             >
               {/* Background Abstract Gradient & Noise Pattern */}
               <div

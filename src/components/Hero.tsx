@@ -170,7 +170,7 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Hero Content (centered, z-10) */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center pt-24 pb-20">
+      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 text-center flex flex-col items-center pt-28 sm:pt-32 md:pt-28 pb-24">
         {/* Eyebrow */}
         {siteContent.hero.eyebrow && (
           <p className="blur-in text-xs text-muted uppercase tracking-[0.3em] mb-8 font-medium">
@@ -182,18 +182,18 @@ export const Hero: React.FC = () => {
         <h1
           ref={nameRef}
           onMouseEnter={handleRemixHover}
-          className="name-reveal text-6xl md:text-8xl lg:text-9xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6 cursor-default select-none transition-colors"
+          className="name-reveal text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-display italic leading-[0.9] tracking-tight text-text-primary mb-6 cursor-default select-none transition-colors"
           title="Hover to remix"
         >
           {displayName}
         </h1>
 
         {/* Role line */}
-        <div className="blur-in text-lg md:text-2xl text-text-primary/90 mb-6 font-normal tracking-wide">
+        <div className="blur-in text-base sm:text-lg md:text-2xl text-text-primary/90 mb-6 font-normal tracking-wide">
           {siteContent.hero.rolePrefix}{" "}
           <span
             key={roleIndex}
-            className="font-display italic text-text-primary text-xl md:text-3xl animate-role-fade-in inline-block font-medium px-1"
+            className="font-display italic text-text-primary text-lg sm:text-xl md:text-3xl animate-role-fade-in inline-block font-medium px-1"
           >
             {siteContent.hero.roles[roleIndex]}
           </span>{" "}
@@ -206,7 +206,7 @@ export const Hero: React.FC = () => {
         </p>
 
         {/* CTA Buttons */}
-        <div className="blur-in inline-flex flex-wrap items-center justify-center gap-4">
+        <div className="blur-in inline-flex flex-col xs:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
           {/* Primary CTA */}
           <button
             onClick={() => scrollTo(siteContent.hero.ctaPrimary.targetId)}

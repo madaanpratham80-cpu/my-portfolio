@@ -26,8 +26,11 @@ export const IdeasLab: React.FC = () => {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    // Only run parallax & pin on larger screens
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
     const ctx = gsap.context(() => {
-      if (prefersReducedMotion) {
+      if (prefersReducedMotion || isMobile) {
         return;
       }
 
@@ -78,7 +81,7 @@ export const IdeasLab: React.FC = () => {
     <section
       id="ideas-lab"
       ref={sectionRef}
-      className="relative min-h-[220vh] md:min-h-[260vh] bg-bg py-20 overflow-hidden"
+      className="relative bg-bg overflow-hidden"
     >
       {/* Background Ambient Glows */}
       <div
@@ -86,83 +89,130 @@ export const IdeasLab: React.FC = () => {
         aria-hidden="true"
       />
 
-      {/* Layer 1: Pinned Center (z-10) */}
-      <div
-        ref={contentRef}
-        className="w-full h-screen flex items-center justify-center pointer-events-none z-10 sticky top-0"
-      >
-        <div className="max-w-xl mx-auto px-6 text-center flex flex-col items-center pointer-events-auto backdrop-blur-[2px] py-12 rounded-3xl">
-          <div className="flex items-center gap-3 mb-4">
+      {/* ─── Mobile Layout (< md): simple stacked section ─── */}
+      <div className="md:hidden py-20 px-5">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center gap-3 mb-4">
             <span className="w-8 h-px bg-stroke" aria-hidden="true" />
             <span className="text-xs text-muted uppercase tracking-[0.3em] font-medium">
               {ideasLab.eyebrow}
             </span>
             <span className="w-8 h-px bg-stroke" aria-hidden="true" />
           </div>
-
-          <h2 className="text-4xl md:text-6xl lg:text-7xl text-text-primary tracking-tight font-normal mb-6">
+          <h2 className="text-4xl font-display italic text-text-primary tracking-tight mb-4">
             {ideasLab.headingPrefix}{" "}
-            <span className="font-display italic font-light">
-              {ideasLab.headingItalic}
-            </span>
+            <span className="font-light">{ideasLab.headingItalic}</span>
           </h2>
-
-          <p className="text-sm md:text-base text-muted max-w-md mb-8 leading-relaxed">
+          <p className="text-sm text-muted max-w-sm mx-auto leading-relaxed mb-6">
             {ideasLab.subtext}
           </p>
-
-          {/* GitHub button */}
           <a
             href={ideasLab.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative rounded-full p-[1.5px] transition-all duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="group relative inline-flex rounded-full p-[1.5px] transition-all duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span className="absolute inset-0 rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-gradient-shift" />
             <span className="relative inline-flex items-center gap-2 rounded-full px-6 py-3 bg-surface border border-stroke text-sm font-medium text-text-primary group-hover:border-transparent transition-all">
               <span>{ideasLab.githubButtonLabel}</span>
-              <span
-                className="text-xs font-mono transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              >
-                →
-              </span>
+              <span className="text-xs font-mono transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
             </span>
           </a>
         </div>
+        {/* Cards grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {ideasLab.concepts.map((item) => (
+            <ConceptCard
+              key={item.id}
+              item={item}
+              onClick={() => setActiveItem(item)}
+              shouldReduceMotion={shouldReduceMotion ?? false}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* Layer 2: Parallax Columns (z-20) */}
-      <div className="relative z-20 max-w-[1400px] mx-auto px-6 md:px-12 pt-12 pb-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-40 items-start">
-          {/* Column 1 */}
-          <div
-            ref={col1Ref}
-            className="flex flex-col gap-20 md:gap-36 items-center md:items-start"
-          >
-            {col1Items.map((item) => (
-              <ConceptCard
-                key={item.id}
-                item={item}
-                onClick={() => setActiveItem(item)}
-                shouldReduceMotion={shouldReduceMotion ?? false}
-              />
-            ))}
-          </div>
+      {/* ─── Desktop Layout (≥ md): parallax pinned ─── */}
+      <div className="hidden md:block min-h-[260vh] py-20">
+        {/* Layer 1: Pinned Center (z-10) */}
+        <div
+          ref={contentRef}
+          className="w-full h-screen flex items-center justify-center pointer-events-none z-10 sticky top-0"
+        >
+          <div className="max-w-xl mx-auto px-6 text-center flex flex-col items-center pointer-events-auto backdrop-blur-[2px] py-12 rounded-3xl">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-8 h-px bg-stroke" aria-hidden="true" />
+              <span className="text-xs text-muted uppercase tracking-[0.3em] font-medium">
+                {ideasLab.eyebrow}
+              </span>
+              <span className="w-8 h-px bg-stroke" aria-hidden="true" />
+            </div>
 
-          {/* Column 2 */}
-          <div
-            ref={col2Ref}
-            className="flex flex-col gap-20 md:gap-36 items-center md:items-end md:pt-48"
-          >
-            {col2Items.map((item) => (
-              <ConceptCard
-                key={item.id}
-                item={item}
-                onClick={() => setActiveItem(item)}
-                shouldReduceMotion={shouldReduceMotion ?? false}
-              />
-            ))}
+            <h2 className="text-4xl md:text-6xl lg:text-7xl text-text-primary tracking-tight font-normal mb-6">
+              {ideasLab.headingPrefix}{" "}
+              <span className="font-display italic font-light">
+                {ideasLab.headingItalic}
+              </span>
+            </h2>
+
+            <p className="text-sm md:text-base text-muted max-w-md mb-8 leading-relaxed">
+              {ideasLab.subtext}
+            </p>
+
+            {/* GitHub button */}
+            <a
+              href={ideasLab.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative rounded-full p-[1.5px] transition-all duration-300 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span className="absolute inset-0 rounded-full accent-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-gradient-shift" />
+              <span className="relative inline-flex items-center gap-2 rounded-full px-6 py-3 bg-surface border border-stroke text-sm font-medium text-text-primary group-hover:border-transparent transition-all">
+                <span>{ideasLab.githubButtonLabel}</span>
+                <span
+                  className="text-xs font-mono transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                >
+                  →
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        {/* Layer 2: Parallax Columns (z-20) */}
+        <div className="relative z-20 max-w-[1400px] mx-auto px-12 pt-12 pb-32">
+          <div className="grid grid-cols-2 gap-40 items-start">
+            {/* Column 1 */}
+            <div
+              ref={col1Ref}
+              className="flex flex-col gap-36 items-start"
+            >
+              {col1Items.map((item) => (
+                <ConceptCard
+                  key={item.id}
+                  item={item}
+                  onClick={() => setActiveItem(item)}
+                  shouldReduceMotion={shouldReduceMotion ?? false}
+                />
+              ))}
+            </div>
+
+            {/* Column 2 */}
+            <div
+              ref={col2Ref}
+              className="flex flex-col gap-36 items-end pt-48"
+            >
+              {col2Items.map((item) => (
+                <ConceptCard
+                  key={item.id}
+                  item={item}
+                  onClick={() => setActiveItem(item)}
+                  shouldReduceMotion={shouldReduceMotion ?? false}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -266,7 +316,7 @@ const ConceptCard: React.FC<ConceptCardProps> = ({
           onClick();
         }
       }}
-      className={`group relative aspect-square w-full max-w-[320px] rounded-3xl border border-stroke bg-surface overflow-hidden p-6 flex flex-col justify-between cursor-pointer transition-all duration-500 hover:scale-105 hover:rotate-0 hover:border-white/30 shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+      className={`group relative aspect-square w-full md:max-w-[320px] rounded-3xl border border-stroke bg-surface overflow-hidden p-6 flex flex-col justify-between cursor-pointer transition-all duration-500 hover:scale-105 hover:rotate-0 hover:border-white/30 shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
         shouldReduceMotion ? "rotate-0" : item.rotation
       }`}
       style={{ background: item.gradient }}
