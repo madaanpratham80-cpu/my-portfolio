@@ -1,13 +1,10 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
-import Hls from "hls.js";
 import gsap from "gsap";
 import { siteContent } from "../data/content";
 
-const HLS_URL = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
 const REMIX_CHARS = "!<>-_\\/[]{}—=+*^?#________";
 
 export const Hero: React.FC = () => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const heroRef = useRef<HTMLDivElement | null>(null);
   const nameRef = useRef<HTMLHeadingElement | null>(null);
 
@@ -28,37 +25,6 @@ export const Hero: React.FC = () => {
     }, 2000);
 
     return () => clearInterval(roleInterval);
-  }, []);
-
-  // Initialize HLS video
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    let hls: Hls | null = null;
-
-    if (Hls.isSupported()) {
-      hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: true,
-      });
-      hls.loadSource(HLS_URL);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch(() => {});
-      });
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = HLS_URL;
-      video.addEventListener("loadedmetadata", () => {
-        video.play().catch(() => {});
-      });
-    }
-
-    return () => {
-      if (hls) {
-        hls.destroy();
-      }
-    };
   }, []);
 
   // GSAP Entrance
@@ -153,16 +119,21 @@ export const Hero: React.FC = () => {
       ref={heroRef}
       className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-bg"
     >
-      {/* Background Video */}
+      {/* Background Image */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover -translate-x-1/2 -translate-y-1/2 opacity-70"
-        />
+        <picture>
+          <source srcSet="/hero-bg.webp" type="image/webp" />
+          <img
+            src="/hero-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover opacity-80"
+          />
+        </picture>
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/20" />
         {/* Bottom fade */}

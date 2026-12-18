@@ -1,46 +1,11 @@
 import React, { useEffect, useRef } from "react";
-import Hls from "hls.js";
 import gsap from "gsap";
 import { siteContent } from "../data/content";
 import type { SocialLink } from "../data/content";
 
-const HLS_URL = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
-
 export const ContactFooter: React.FC = () => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const marqueeRef = useRef<HTMLDivElement | null>(null);
   const { contact } = siteContent;
-
-  // Initialize HLS video flipped vertically
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    let hls: Hls | null = null;
-
-    if (Hls.isSupported()) {
-      hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: true,
-      });
-      hls.loadSource(HLS_URL);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch(() => {});
-      });
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = HLS_URL;
-      video.addEventListener("loadedmetadata", () => {
-        video.play().catch(() => {});
-      });
-    }
-
-    return () => {
-      if (hls) {
-        hls.destroy();
-      }
-    };
-  }, []);
 
   // GSAP Marquee: xPercent: -50, duration 40, ease "none", repeat -1
   useEffect(() => {
@@ -74,16 +39,21 @@ export const ContactFooter: React.FC = () => {
       id="contact"
       className="relative bg-bg pt-16 md:pt-20 pb-8 md:pb-12 overflow-hidden"
     >
-      {/* Background Video: Flipped vertically scale-y-[-1] with heavier overlay bg-black/60 */}
+      {/* Background Image: Flipped vertically scale-y-[-1] with heavier overlay bg-black/60 */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto object-cover -translate-x-1/2 -translate-y-1/2 scale-y-[-1] opacity-40"
-        />
+        <picture>
+          <source srcSet="/hero-bg.webp" type="image/webp" />
+          <img
+            src="/hero-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            width={1920}
+            height={1080}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover scale-y-[-1] opacity-40"
+          />
+        </picture>
         <div className="absolute inset-0 bg-black/60" />
         <div className="absolute top-0 inset-x-0 h-32 bg-gradient-to-b from-bg to-transparent" />
       </div>
